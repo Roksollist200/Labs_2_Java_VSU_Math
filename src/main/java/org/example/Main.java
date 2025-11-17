@@ -10,7 +10,7 @@ public class Main {
     private static RpnTransformer transformer;
     private static String expression = "";
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         resolver = new ExpressionResolver();
         transformer = new RpnTransformer();
         scanner = new Scanner(in);
@@ -24,7 +24,7 @@ public class Main {
     }
 
     private static int showMenuMain() {
-        System.out.println("\nМеню");
+        System.out.println("\nМеню калькулятора");
         System.out.println("1 -> Ввести выражение");
         System.out.println("2 -> Показать в постфиксной записи выражение");
         System.out.println("3 -> Вычислить выражение");
@@ -65,8 +65,8 @@ public class Main {
     private static void choiceEnterExpression() {
         System.out.print("Введите математическое выражение: ");
         String input = scanner.nextLine();
-        if (!input.trim().isEmpty()) {
-            expression = input.trim();
+        if (!input.isEmpty()) {
+            expression = input;
             System.out.println("Выражение сохранено: " + expression);
         } else {
             System.out.println("Выражение не может быть пустым!");
@@ -74,32 +74,24 @@ public class Main {
     }
 
     private static void choiceShowRpn() {
-        if (expression == null || expression.trim().isEmpty()) {
+        if (expression == null || expression.isEmpty()) {
             System.out.println("Выражение пустое, заполните, выбрав пункт 1");
         } else {
-            try {
-                String rpnExpression = transformer.transform(expression);
-                System.out.println("Исходное выражение: " + expression);
-                System.out.println("Постфиксная запись (RPN): " + rpnExpression);
-            } catch (Exception e) {
-                System.out.println("Ошибка при преобразовании: " + e.getMessage());
-            }
+            String rpnExpression = transformer.transform(expression);
+            System.out.println("Исходное выражение: " + expression);
+            System.out.println("Постфиксная запись (RPN): " + rpnExpression);
         }
     }
 
     private static void choiceCalculate() {
-        if (expression == null || expression.trim().isEmpty()) {
+        if (expression == null || expression.isEmpty()) {
             System.out.println("Выражение пустое, заполните, выбрав пункт 1");
         } else {
-            try {
-                String rpnExpression = transformer.transform(expression);
-                Double result = resolver.resolve(expression);
-                System.out.println("Исходное выражение: " + expression);
-                System.out.println("Постфиксная запись (RPN): " + rpnExpression);
-                System.out.println("Результат: " + result);
-            } catch (Exception e) {
-                System.out.println("Ошибка при вычислении: " + e.getMessage());
-            }
+            String rpnExpression = transformer.transform(expression);
+            Double result = resolver.resolve(expression);
+            System.out.println("Исходное выражение: " + expression);
+            System.out.println("Постфиксная запись (RPN): " + rpnExpression);
+            System.out.println("Результат: " + result);
         }
     }
 
@@ -113,7 +105,7 @@ public class Main {
             System.out.println("Программа завершена. До свидания!");
             return false;
         } else {
-            System.out.println("Продолжаем работу...");
+            System.out.println("Вы решили продолжить программу, выберите пункт в меню.");
         }
         return true;
     }
