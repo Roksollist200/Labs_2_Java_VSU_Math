@@ -1,18 +1,29 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.example.library.Calculatable;
+
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        ExpressionResolver resolver = new ExpressionResolver();
+        RpnTransformer transformer = new RpnTransformer();
+        String expression  =  " (12 + 15) * 16 ";
 
-        Tree tree = new Tree(0);
-        tree.expression = "(1+2)*(3-1)";
+        String result = transformer.transform(expression);
+        System.out.println(expression + " = " + result);
+        String expression1 = "(1-1)";
+        String expression2 = "2+2*2";
+        String expression3 = "4/0";
+        String expression4 = "12 - 15 + 16";
 
-        TreeNode root = tree.createFormulaFromInfix();
+        
 
-        int result = tree.calcFormula(root);
+        System.out.println(expression1 + " = " + resolver.resolve(expression1));
+        System.out.println(expression2 + " = " + resolver.resolve(expression2));
+        System.out.println(expression3 + " = " + resolver.resolve(expression3));
+        System.out.println(expression4 + " = " + resolver.resolve(expression4));
 
-        System.out.println("Выражение: " + tree.expression);
-        System.out.println("Результат: " + result);
+        // Написать тесты, проверяющие RpnTransformer +
+        // Написать тесты, проверяющие OperationResolver (туда закидывать строки уже в постфиксной форме)
+        // Написать тесты для проверки всей системы ExpressionResolver
     }
 }
