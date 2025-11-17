@@ -2,12 +2,12 @@ package org.example.operation;
 
 import org.example.library.Calculatable;
 
-/**
- *Абстрактный класс для арифметических операций
- */
+    /**
+    * Абстрактный класс для арифметических операций
+    */
 public abstract class Operation implements Calculatable<Double> {
     /**
-     *Левый операнд операции
+     * Левый операнд операции
      */
     public Calculatable<Double> leftValue;
     /**

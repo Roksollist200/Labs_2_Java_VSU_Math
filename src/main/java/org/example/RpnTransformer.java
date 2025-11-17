@@ -7,20 +7,22 @@ import java.util.Map;
 import java.util.Set;
 import java.util.List;
 import java.util.Stack;
+
 import org.example.operation.Operations;;
 
-/**
- * Преобразователь строки с выражением в постфиксную форму (Revers Polish Notation)
- */
+    /**
+    * Преобразователь строки с выражением в постфиксную форму (Revers Polish Notation)
+    */
 public class RpnTransformer {
     /**
-     * Преобразует математематичесоке выражение из инфиксной записи в постфиксную,
-     * при этом удаляет пробелы и обрабатывает операторы по пририотетам
-     * @param expression  математическое выражение в инфиксной записи
+     * Преобразует математическое выражение из инфиксной записи в постфиксную,
+     * при этом удаляет пробелы и обрабатывает операторы по приоритетам
+     *
+     * @param expression математическое выражение в инфиксной записи
      * @return выражение в постфиксной записи RPN
      */
-   public String transform(String expression) {
-        
+    public String transform(String expression) {
+
         HashMap<String, Integer> operations = Operations.getOperationsWithPriorities();
         Set<String> allOperations = new HashSet<>(operations.keySet());
         String leftBracket = "(";
@@ -33,7 +35,7 @@ public class RpnTransformer {
 
         List<String> result = new ArrayList<>();
         Stack<String> operationStack = new Stack<>();
-        
+
         int index = 0;
         boolean shouldRunNext = true;
 
@@ -87,23 +89,23 @@ public class RpnTransformer {
                 .orElse("");
     }
 
-     String cleanExpression(String expression) {
+    String cleanExpression(String expression) {
         return expression.replaceAll(" ", "");
     }
 
     private void processLeftBracket(
-        Stack<String> operationStack,
-        String operation
+            Stack<String> operationStack,
+            String operation
     ) {
         operationStack.push(operation);
     }
 
     private void processRightBracket(
-        Stack<String> operationStack,
-        List<String> result,
-        String leftBracket
+            Stack<String> operationStack,
+            List<String> result,
+            String leftBracket
     ) {
-        while(!operationStack.peek().equals(leftBracket)) {
+        while (!operationStack.peek().equals(leftBracket)) {
             result.add(operationStack.pop());
             if (operationStack.isEmpty()) {
                 throw new ArrayIndexOutOfBoundsException("Скобки не сбалансированы");
@@ -113,14 +115,14 @@ public class RpnTransformer {
     }
 
     private void processOperation(
-        Stack<String> operationStack,
-        List<String> result,
-        String leftBracket,
-        Map<String, Integer> operations,
-        String operation
+            Stack<String> operationStack,
+            List<String> result,
+            String leftBracket,
+            Map<String, Integer> operations,
+            String operation
     ) {
         while (!operationStack.isEmpty() && !operationStack.peek().equals(leftBracket) &&
-            operations.get(operation) >= operations.get(operationStack.peek())
+                operations.get(operation) >= operations.get(operationStack.peek())
         ) {
             result.add(operationStack.pop());
         }

@@ -2,12 +2,13 @@ package org.example.operation;
 
 import java.util.HashMap;
 
-/**
- * Класс для работы с арифметическими операцииями по их приоритету
- */
+    /**
+    * Класс для работы с арифметическими операциями по их приоритету
+    */
 public class Operations {
     /**
-     * Возвращает список арифметических операиий и их приоритеты
+     * Возвращает список арифметических операий и их приоритеты
+     *
      * @return HashMap с операторами, где ключ - символ операции, а значение ее приоритет
      */
     public static HashMap<String, Integer> getOperationsWithPriorities() {
@@ -17,5 +18,5 @@ public class Operations {
         operations.put("*", 1);
         operations.put("/", 1);
         return operations;
-    } 
+    }
 }

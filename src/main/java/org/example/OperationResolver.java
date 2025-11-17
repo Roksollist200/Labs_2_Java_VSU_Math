@@ -11,14 +11,15 @@ import org.example.operation.impl.MinusOperation;
 import org.example.operation.impl.MulOperation;
 import org.example.operation.impl.PlusOperation;
 
-/**
- * Класс для преобразования строки в постфиксной форме в дерево операций для вычиления
- */
+    /**
+     * Класс для преобразования строки в постфиксной форме в дерево операций для вычисления
+    */
 public class OperationResolver {
     /**
-     * Преобразует выражение в RPN в удобный формат для вычисления
+     * Преобразует выражение постфиксное выражение в дерево операций
+     *
      * @param expression строка с выражением в RPN формате
-     * @return Calculatable<Double>) для получения результата
+     * @return Calculatable<Double> для получения результата
      */
     public Calculatable<Double> resolve(String expression) {
         // делим по пробелам
@@ -31,12 +32,11 @@ public class OperationResolver {
     }
 
     Calculatable<Double> getCalculatable(String[] parts, MutableInteger index) {
-        if(index.get() < 0){
+        if (index.get() < 0) {
             return null;
-        }
-        else {
+        } else {
             String current = parts[index.get()];
-            if(current == null){
+            if (current == null) {
                 return null;
             }
 
@@ -52,7 +52,7 @@ public class OperationResolver {
 
                 index.decrement();
                 Calculatable<Double> leftPart = getCalculatable(parts, index);
-                if (leftPart == null){
+                if (leftPart == null) {
                     return null;
                 }
                 switch (current) {
@@ -84,6 +84,4 @@ public class OperationResolver {
     private boolean isOperation(String part) {
         return Operations.getOperationsWithPriorities().keySet().contains(part);
     }
-
-
 }
